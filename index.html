@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clean Sapato - Cuci Sepatu Premium & Bergaransi</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Custom CSS -->
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+      }
+
+      /* Tema Warna Custom */
+      :root {
+        --primary-blue: #0056b3;
+        --light-blue: #e9f2fb;
+        --accent-yellow: #ffc107;
+      }
+
+      .text-primary-custom {
+        color: var(--primary-blue);
+      }
+      .bg-primary-custom {
+        background-color: var(--primary-blue);
+        color: white;
+      }
+      .bg-light-blue {
+        background-color: var(--light-blue);
+      }
+
+      /* Top Bar */
+      .top-bar {
+        background-color: #f1f1f1;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      /* Navbar & Button */
+      .navbar {
+        padding: 15px 0;
+      }
+      .btn-custom {
+        background-color: var(--primary-blue);
+        color: white;
+        border-radius: 50px;
+        padding: 10px 25px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+      .btn-custom:hover {
+        background-color: #004494;
+        color: white;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        background: linear-gradient(135deg, var(--light-blue) 0%, #ffffff 100%);
+        padding: 80px 0;
+      }
+
+      /* Cards & Icons */
+      .icon-box {
+        width: 70px;
+        height: 70px;
+        background-color: var(--light-blue);
+        color: var(--primary-blue);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        margin: 0 auto 20px;
+      }
+      .service-card,
+      .feature-card {
+        border: none;
+        border-radius: 15px;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Banner Antar Jemput */
+      .banner-antar-jemput {
+        background-color: var(--primary-blue);
+        color: white;
+        border-radius: 20px;
+        padding: 40px;
+        background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+      }
+
+      /* Kalkulator Box */
+      .calculator-box {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border-top: 5px solid var(--primary-blue);
+      }
+
+      /* Floating WhatsApp */
+      .wa-float {
+        position: fixed;
+        width: 65px;
+        height: 65px;
+        bottom: 30px;
+        right: 30px;
+        background-color: #25d366;
+        color: #fff;
+        border-radius: 50%;
+        text-align: center;
+        font-size: 35px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .wa-float:hover {
+        transform: scale(1.1);
+        color: white;
+      }
+
+      /* Accordion Custom */
+      .accordion-button:not(.collapsed) {
+        background-color: var(--light-blue);
+        color: var(--primary-blue);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. TOP BAR (Jaminan / Trust Badge) -->
+    <div class="top-bar py-2 text-center text-muted d-none d-md-block">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <i class="fas fa-motorcycle text-success"></i> Gratis Antar Jemput*
+          </div>
+          <div class="col-md-4">
+            <i class="fas fa-shield-alt text-primary"></i> Garansi Kebersihan
+          </div>
+          <div class="col-md-4">
+            <i class="fas fa-star text-warning"></i> Rating 4.9/5.0
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-primary-custom fs-3" href="#">
+          <i class="fas fa-shoe-prints me-2"></i>CleanSapato
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto fw-semibold">
+            <li class="nav-item">
+              <a class="nav-link px-3" href="#beranda">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="#layanan">Layanan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="#keunggulan">Keunggulan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="#cara-kerja">Cara Kerja</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="#kalkulator">Harga</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3" href="#faq">FAQ</a>
+            </li>
+          </ul>
+          <a href="#kalkulator" class="btn btn-custom d-none d-lg-block"
+            >Jadwalkan Cuci</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- 3. HERO SECTION -->
+    <!-- Section Lacak Pesanan -->
+
+    <section id="beranda" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center text-center text-md-start">
+          <div class="col-md-6 mb-5 mb-md-0">
+            <h1 class="display-4 fw-bold text-dark mb-3">
+              Cuci Sepatu Seperti <span class="text-primary-custom">Baru!</span>
+            </h1>
+            <p class="lead text-muted mb-4">
+              Clean Sapato adalah layanan jasa cuci sepatu berkualitas dengan
+              garansi kebersihan dan harga yang terjangkau. Nikmati layanan
+              antar-jemput gratis!
+            </p>
+            <a href="#kalkulator" class="btn btn-custom btn-lg me-2 mb-2"
+              ><i class="fab fa-whatsapp me-2"></i>Hubungi Kami</a
+            >
+            <a
+              href="#layanan"
+              class="btn btn-outline-secondary btn-lg mb-2 rounded-pill fw-semibold px-4"
+              >Eksplor Layanan</a
+            >
+          </div>
+          <div class="col-md-6">
+            <!-- Placeholder Gambar Sepatu -->
+            <img
+              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+              alt="Cuci Sepatu"
+              class="img-fluid rounded-4 shadow-lg"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LAYANAN KAMI -->
+    <section id="layanan" class="py-5 bg-white">
+      <div class="container text-center py-4">
+        <h6 class="text-primary-custom fw-bold text-uppercase">Layanan Kami</h6>
+        <h2 class="fw-bold mb-5">Solusi Kebersihan Sepatu Anda</h2>
+        <div class="row g-4">
+          <div class="col-md-3 col-6">
+            <div class="card service-card bg-light h-100 p-4">
+              <i class="fas fa-bolt text-primary-custom fs-1 mb-3"></i>
+              <h5 class="fw-bold">Fast Clean</h5>
+              <p class="text-muted small">
+                Pembersihan bagian luar sepatu, cepat dan instan.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="card service-card bg-light h-100 p-4">
+              <i class="fas fa-soap text-primary-custom fs-1 mb-3"></i>
+              <h5 class="fw-bold">Deep Clean</h5>
+              <p class="text-muted small">
+                Pembersihan menyeluruh luar dalam, anti bakteri.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="card service-card bg-light h-100 p-4">
+              <i class="fas fa-sun text-warning fs-1 mb-3"></i>
+              <h5 class="fw-bold">Unyellowing</h5>
+              <p class="text-muted small">
+                Menghilangkan warna kuning pada sole karet.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="card service-card bg-light h-100 p-4">
+              <i class="fas fa-paint-roller text-primary-custom fs-1 mb-3"></i>
+              <h5 class="fw-bold">Repaint</h5>
+              <p class="text-muted small">
+                Mewarnai ulang sepatu yang sudah pudar/kusam.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KENAPA MEMILIH KAMI (Keunggulan) -->
+    <section id="keunggulan" class="py-5 bg-light">
+      <div class="container py-4">
+        <div class="text-center mb-5">
+          <h6 class="text-primary-custom fw-bold text-uppercase">
+            Kenapa Cuci di Clean Sapato?
+          </h6>
+          <h2 class="fw-bold">Keuntungan yang Anda Dapatkan</h2>
+        </div>
+        <div class="row g-4 text-center">
+          <div class="col-md-3 col-sm-6">
+            <div class="icon-box shadow-sm">
+              <i class="fas fa-hands-wash"></i>
+            </div>
+            <h5 class="fw-bold">Perawatan Khusus</h5>
+            <p class="text-muted small">
+              Tiap material sepatu ditangani dengan sabun & sikat yang berbeda.
+            </p>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="icon-box shadow-sm">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h5 class="fw-bold">Garansi Cuci Ulang</h5>
+            <p class="text-muted small">
+              Kurang bersih? Kami cuci ulang tanpa biaya tambahan!
+            </p>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="icon-box shadow-sm">
+              <i class="fas fa-stopwatch"></i>
+            </div>
+            <h5 class="fw-bold">Pengerjaan Cepat</h5>
+            <p class="text-muted small">
+              Layanan express tersedia, selesai dalam 1x24 jam.
+            </p>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="icon-box shadow-sm">
+              <i class="fas fa-motorcycle"></i>
+            </div>
+            <h5 class="fw-bold">Gratis Antar-Jemput</h5>
+            <p class="text-muted small">
+              Cukup WA, kurir kami siap menjemput sepatu kotor Anda.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CARA KERJA -->
+    <section id="cara-kerja" class="py-5 bg-white">
+      <div class="container text-center py-4">
+        <h2 class="fw-bold mb-5">Cara Kerja Kami</h2>
+        <div class="row position-relative">
+          <div class="col-md-3 col-6 mb-4">
+            <div class="fs-1 text-primary-custom mb-3">
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <h5 class="fw-bold">1. Hubungi Kami</h5>
+            <p class="text-muted small">
+              Konsultasikan masalah sepatu Anda via WhatsApp.
+            </p>
+          </div>
+          <div class="col-md-3 col-6 mb-4">
+            <div class="fs-1 text-primary-custom mb-3">
+              <i class="fas fa-box"></i>
+            </div>
+            <h5 class="fw-bold">2. Penjemputan</h5>
+            <p class="text-muted small">
+              Tim akan datang ke lokasi Anda, tanpa repot.
+            </p>
+          </div>
+          <div class="col-md-3 col-6 mb-4">
+            <div class="fs-1 text-primary-custom mb-3">
+              <i class="fas fa-tint"></i>
+            </div>
+            <h5 class="fw-bold">3. Proses Cuci</h5>
+            <p class="text-muted small">
+              Dicuci dengan teknik khusus sesuai bahan.
+            </p>
+          </div>
+          <div class="col-md-3 col-6 mb-4">
+            <div class="fs-1 text-primary-custom mb-3">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <h5 class="fw-bold">4. Siap Diantar</h5>
+            <p class="text-muted small">
+              Sepatu bersih dan wangi siap dikirim kembali.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. KALKULATOR HARGA & DAFTAR LAYANAN -->
+    <section id="kalkulator" class="py-5 bg-light-blue">
+      <div class="container py-4">
+        <div class="row align-items-center">
+          <!-- Deskripsi Harga -->
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <h6 class="text-primary-custom fw-bold text-uppercase">
+              Transparan & Terjangkau
+            </h6>
+            <h2 class="fw-bold mb-4">
+              Hitung Biaya Cuci Sepatu di Clean Sapato
+            </h2>
+            <p class="text-muted mb-4">
+              Biaya cuci di tempat kami relatif terjangkau dengan kualitas
+              premium kelas atas. Anda bisa mencuci sepatu mulai dari Rp 35.000
+              saja.
+            </p>
+
+            <ul class="list-group shadow-sm mb-4">
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+              >
+                <span
+                  ><i class="fas fa-check text-success me-2"></i> Fast
+                  Clean</span
+                >
+                <span class="fw-bold">Rp 35.000</span>
+              </li>
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+              >
+                <span
+                  ><i class="fas fa-check text-success me-2"></i> Deep
+                  Clean</span
+                >
+                <span class="fw-bold">Rp 60.000</span>
+              </li>
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+              >
+                <span
+                  ><i class="fas fa-check text-success me-2"></i>
+                  Unyellowing</span
+                >
+                <span class="fw-bold">Rp 80.000</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Kalkulator Interaktif -->
+          <div class="col-lg-6">
+            <div class="calculator-box p-4 p-md-5">
+              <h4 class="fw-bold text-center mb-4">
+                <i class="fas fa-calculator me-2"></i>Kalkulator & Pemesanan
+              </h4>
+
+              <!-- Formulir diarahkan ke proses.php -->
+              <form action="proses.php" method="POST">
+                <!-- Input Data Diri -->
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Nama Lengkap</label>
+                  <input
+                    type="text"
+                    name="nama"
+                    class="form-control"
+                    placeholder="Masukkan nama Anda"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">No. WhatsApp</label>
+                  <input
+                    type="text"
+                    name="no_wa"
+                    class="form-control"
+                    placeholder="Contoh: 081234567890"
+                    required
+                  />
+                </div>
+
+                <!-- Pilih Layanan -->
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Pilih Layanan</label>
+                  <!-- 
+                value = ID layanan di database (1, 2, 3)
+                data-harga = untuk perhitungan kalkulator JavaScript 
+            -->
+                  <select
+                    id="layananSelect"
+                    name="layanan_id"
+                    class="form-select form-select-lg"
+                    required
+                  >
+                    <option value="1" data-harga="35000" data-name="Fast Clean">
+                      Fast Clean - Rp 35k
+                    </option>
+                    <option value="2" data-harga="60000" data-name="Deep Clean">
+                      Deep Clean - Rp 60k
+                    </option>
+                    <option
+                      value="3"
+                      data-harga="80000"
+                      data-name="Unyellowing"
+                    >
+                      Unyellowing - Rp 80k
+                    </option>
+                  </select>
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label fw-semibold">Jumlah Pasang</label>
+                  <div class="input-group">
+                    <button
+                      class="btn btn-outline-secondary"
+                      type="button"
+                      onclick="ubahJumlah(-1)"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      id="jumlahInput"
+                      name="jumlah_sepatu"
+                      class="form-control text-center fs-5"
+                      value="1"
+                      min="1"
+                      readonly
+                    />
+                    <button
+                      class="btn btn-outline-secondary"
+                      type="button"
+                      onclick="ubahJumlah(1)"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Estimasi Harga Otomatis -->
+                <div class="p-3 bg-light rounded-3 mb-4 text-center">
+                  <span class="text-muted d-block mb-1"
+                    >Estimasi Total Biaya</span
+                  >
+                  <h2
+                    class="fw-bold text-primary-custom mb-0"
+                    id="hasilKalkulator"
+                  >
+                    Rp 35.000
+                  </h2>
+                </div>
+
+                <button type="submit" class="btn btn-custom w-100 py-3 fs-5">
+                  <i class="fas fa-paper-plane me-2"></i>Buat Pesanan Sekarang
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BANNER ANTAR JEMPUT -->
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="banner-antar-jemput text-center shadow-lg">
+          <h2 class="fw-bold mb-3">
+            <i class="fas fa-truck me-2"></i> Ga Sempat Datang ke Store?
+          </h2>
+          <p class="lead mb-4">
+            Tenang, tim kami siap memberikan layanan antar-jemput gratis* untuk
+            cuci sepatumu.
+          </p>
+          <a
+            href="https://wa.me/6281234567890?text=Halo%20Admin,%20saya%20mau%20jadwalkan%20antar-jemput%20sepatu."
+            target="_blank"
+            class="btn btn-light btn-lg fw-bold rounded-pill text-primary-custom px-5"
+            >Jadwalkan Antar-Jemput</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Lacak Pesanan -->
+    <div class="container my-4">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div
+            class="card shadow-sm border-0 bg-primary text-white"
+            style="border-radius: 15px"
+          >
+            <div class="card-body p-4 p-md-5 text-center">
+              <h3 class="fw-bold mb-3">
+                <i class="fas fa-search-location me-2"></i>Lacak Sepatu Anda
+              </h3>
+              <p class="mb-4">
+                Masukkan Kode Pesanan yang Anda dapatkan di WhatsApp untuk
+                melihat status cucian sepatu Anda secara real-time.
+              </p>
+
+              <form
+                action="lacak_pesanan.php"
+                method="GET"
+                class="d-flex flex-column flex-md-row justify-content-center align-items-center"
+              >
+                <input
+                  type="text"
+                  name="kode"
+                  class="form-control form-control-lg mb-3 mb-md-0 me-md-3"
+                  placeholder="Contoh: CS-20260824-113000"
+                  style="max-width: 400px"
+                  required
+                />
+                <button
+                  type="submit"
+                  class="btn btn-light btn-lg fw-bold text-primary px-4"
+                >
+                  Lacak Sekarang
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. FAQ -->
+    <section id="faq" class="py-5 bg-light">
+      <div class="container py-4">
+        <div class="text-center mb-5">
+          <h6 class="text-primary-custom fw-bold text-uppercase">
+            Frequently Asked Questions
+          </h6>
+          <h2 class="fw-bold">Pertanyaan Tentang Clean Sapato</h2>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="accordion shadow-sm rounded" id="accordionFAQ">
+              <div class="accordion-item border-0 mb-3 rounded shadow-sm">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button rounded"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq1"
+                  >
+                    Berapa Biaya Cuci Sepatu di Clean Sapato?
+                  </button>
+                </h2>
+                <div
+                  id="faq1"
+                  class="accordion-collapse collapse show"
+                  data-bs-parent="#accordionFAQ"
+                >
+                  <div class="accordion-body text-muted">
+                    Biaya cuci sepatu di Clean Sapato sangat terjangkau, mulai
+                    dari harga Rp 35.000 untuk Fast Clean. Anda bisa mengecek
+                    detailnya di bagian kalkulator harga di atas.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item border-0 mb-3 rounded shadow-sm">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed rounded"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq2"
+                  >
+                    Berapa Lama Proses Pengerjaannya?
+                  </button>
+                </h2>
+                <div
+                  id="faq2"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#accordionFAQ"
+                >
+                  <div class="accordion-body text-muted">
+                    Untuk layanan Fast Clean dapat selesai dalam waktu 1x24 jam.
+                    Sedangkan untuk Deep Clean dan Unyellowing memakan waktu
+                    standar 3-4 hari kerja tergantung antrean dan kondisi
+                    sepatu.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item border-0 mb-3 rounded shadow-sm">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed rounded"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq3"
+                  >
+                    Apakah Menyediakan Antar-Jemput?
+                  </button>
+                </h2>
+                <div
+                  id="faq3"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#accordionFAQ"
+                >
+                  <div class="accordion-body text-muted">
+                    Tentu saja! Kami menyediakan layanan *Pick-up & Delivery*.
+                    Gratis ongkos kirim untuk wilayah dalam radius 5KM dari
+                    workshop kami. Hubungi Admin via WhatsApp untuk menjadwalkan
+                    penjemputan.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <h4 class="fw-bold mb-3">
+              <i class="fas fa-shoe-prints me-2"></i>CleanSapato
+            </h4>
+            <p class="text-light opacity-75">
+              Berkomitmen menjadi solusi perawatan sepatu terbaik Anda. Kami
+              menerima pencucian untuk segala jenis material sepatu.
+            </p>
+            <div class="d-flex gap-3 mt-3">
+              <a href="#" class="text-white fs-4"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="text-white fs-4"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" class="text-white fs-4"
+                ><i class="fab fa-tiktok"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-6 mb-4">
+            <h5 class="fw-bold mb-3">Eksplor</h5>
+            <ul class="list-unstyled">
+              <li>
+                <a
+                  href="#layanan"
+                  class="text-light opacity-75 text-decoration-none d-block mb-2"
+                  >Layanan Kami</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#cara-kerja"
+                  class="text-light opacity-75 text-decoration-none d-block mb-2"
+                  >Cara Kerja</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#kalkulator"
+                  class="text-light opacity-75 text-decoration-none d-block mb-2"
+                  >Daftar Harga</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-6 mb-4">
+            <h5 class="fw-bold mb-3">Bantuan</h5>
+            <ul class="list-unstyled">
+              <li>
+                <a
+                  href="#faq"
+                  class="text-light opacity-75 text-decoration-none d-block mb-2"
+                  >FAQ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-light opacity-75 text-decoration-none d-block mb-2"
+                  >Syarat & Ketentuan</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-light opacity-75 text-decoration-none d-block mb-2"
+                  >Kebijakan Privasi</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-3">Kontak Kami</h5>
+            <ul class="list-unstyled text-light opacity-75">
+              <li class="mb-2">
+                <i class="fas fa-map-marker-alt me-2"></i> Jl. Magamu No. 57,
+                TOLI-TOLI
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-phone-alt me-2"></i> +62 822-7129-8319
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-envelope me-2"></i> halo@cleansapato.com
+              </li>
+            </ul>
+          </div>
+        </div>
+        <hr class="border-secondary" />
+        <div class="text-center text-light opacity-50 small">
+          &copy; 2026 Clean Sapato. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- 11. FLOATING WHATSAPP -->
+    <a
+      href="https://wa.me/6281234567890?text=Halo%20Clean%20Sapato,%20saya%20ingin%20tanya%20layanan%20cuci%20sepatu."
+      target="_blank"
+      class="wa-float"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript Custom -->
+    <script>
+              // Logika untuk tombol Plus/Minus pada Kalkulator
+              function ubahJumlah(nilai) {
+                  const input = document.getElementById("jumlahInput");
+                  let val = parseInt(input.value) + nilai;
+                  if (val < 1) val = 1; // Minimal 1
+                  input.value = val;
+                  hitungHarga();
+              }
+
+              // Logika Hitung Otomatis
+              function hitungHarga() {
+                  const select = document.getElementById("layananSelect");
+                        // Ambil nilai harga dari atribut data-harga
+                  const harga = select.options[select.selectedIndex].getAttribute("data-harga");
+                   const jumlah = document.getElementById("jumlahInput").value;
+                   const total = parseInt(harga) * parseInt(jumlah);
+
+          const formatter = new Intl.NumberFormat('id-ID', {
+              style: 'currency',
+              currency: 'IDR',
+              minimumFractionDigits: 0
+          });
+
+          document.getElementById("hasilKalkulator").innerText = formatter.format(total);
+      }
+
+      // Hapus fungsi pesanSekarang() yang lama karena form kini di-submit menggunakan PHP
+
+              }
+
+              // Jalankan hitung otomatis saat halaman diload atau opsi diubah
+              document.getElementById("layananSelect").addEventListener("change", hitungHarga);
+              window.onload = hitungHarga;
+
+              // Logika Kirim Pesan WA bawa Harga dari Kalkulator
+              function pesanSekarang() {
+                  const select = document.getElementById("layananSelect");
+                  const namaLayanan = select.options[select.selectedIndex].getAttribute("data-name");
+                  const jumlah = document.getElementById("jumlahInput").value;
+                  const total = document.getElementById("hasilKalkulator").innerText;
+
+                  const pesan = `Halo Admin Clean Sapato, saya mau pesan layanan cuci sepatu.%0A%0A*Detail Pesanan:*%0A- Layanan: ${namaLayanan}%0A- Jumlah: ${jumlah} pasang%0A- Estimasi Total: ${total}%0A%0AMohon info selanjutnya ya. Terima kasih!`;
+
+                  window.open(`https://wa.me/6282271298319?text=${pesan}`, '_blank');
+              }
+    </script>
+  </body>
+</html>
